@@ -24,6 +24,7 @@ export const metadata: Metadata = {
   title: { default: profile.name, template: `%s · ${profile.name}` },
   description: profile.lede,
   openGraph: { title: profile.name, description: profile.lede, type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#f6f5f1" };
