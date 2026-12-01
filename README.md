@@ -43,14 +43,16 @@ Ctrl+S or ⌘S saves. **Download backup** and **Load a backup** export and impor
 
 ## Deploy to Vercel
 
-1. Push this folder to a GitHub repo, for example `surafelx/surafel-site`.
+1. Push this folder to its GitHub repo, `surafelx/portfolio26`.
 2. Import the repo in Vercel.
 3. Add these environment variables:
    - `ADMIN_PASSWORD`: a long random password.
    - `GITHUB_TOKEN`: a fine-grained token with **Contents: Read and write** on that one repo.
-   - `GITHUB_REPO`: `surafelx/surafel-site`
+   - `GITHUB_REPO`: `surafelx/portfolio26`
    - `GITHUB_BRANCH`: `main`
-4. Put your CV at `public/Surafel-Yimam-Kebede-CV.pdf`, or change the CV link in Profile.
+   - `NEXT_PUBLIC_SITE_URL`: the site's address, for example `https://surafel.work`. Used for share images, the sitemap and Abro's links.
+   - `ABRO_API_KEY`: only if the Abro bot should add work and publish the resume.
+4. The CV button points at `public/resume.pdf`, which Abro replaces when it publishes a resume. Change the CV link in Profile to use another file.
 
 ## Project layout
 

@@ -11,7 +11,7 @@
     "timeZone": "Africa/Addis_Ababa",
     "email": "workwithsurafel@gmail.com",
     "bookingUrl": "https://cal.com/surafelx",
-    "cvUrl": "/Surafel-Yimam-Kebede-CV.pdf",
+    "cvUrl": "/resume.pdf",
     "githubUrl": "https://github.com/surafelx",
     "linkedinUrl": "https://www.linkedin.com/in/surafelykebede",
     "seoTitle": "Surafel Yimam · AI and full-stack engineer",
@@ -28,7 +28,8 @@
     "snapScroll": true,
     "animations": true,
     "showRail": true,
-    "showProgress": true
+    "showProgress": true,
+    "showNow": false
   },
   "headerStats": [
     {

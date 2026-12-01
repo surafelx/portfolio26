@@ -97,9 +97,12 @@ const visibleProjects = (site: Site, placement: Project["placement"]) =>
 
 export function HeroScene({ site, section }: SceneProps) {
   const { profile, now } = site;
+  const showNow = site.settings.showNow;
+  const showVideo = Boolean(profile.videoUrl || profile.videoSlot);
+  const hasSide = showNow || showVideo;
   return (
     <Scene section={section}>
-      <div className="intro">
+      <div className={`intro${hasSide ? "" : " solo"}`}>
         <div>
           {profile.greeting && <p className="greeting reveal">{profile.greeting}</p>}
           <h1 className="reveal">
@@ -119,8 +122,10 @@ export function HeroScene({ site, section }: SceneProps) {
           </div>
         </div>
 
+        {hasSide && (
         <div className="hero-side">
           <HeroVideo profile={profile} />
+        {showNow && (
         <aside className="now reveal" aria-label="What I'm doing now">
           <div className="top">
             <span className="label">Right now</span>
@@ -157,7 +162,9 @@ export function HeroScene({ site, section }: SceneProps) {
             </div>
           )}
         </aside>
+        )}
         </div>
+        )}
       </div>
       <div className="scroll-cue label" aria-hidden="true">
         Scroll

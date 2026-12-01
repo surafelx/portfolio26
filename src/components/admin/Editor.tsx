@@ -61,6 +61,7 @@ const appearanceFields: FieldSpec[] = [
   { key: "animations", label: "Reveal screens as they scroll in", type: "toggle", hint: "Visitors who ask their device for less motion never see it." },
   { key: "showRail", label: "Show the section rail on the right", type: "toggle" },
   { key: "showProgress", label: "Show the progress line under the header", type: "toggle" },
+  { key: "showNow", label: "Show the Right now panel on the first screen", type: "toggle", hint: "Off, the intro takes the full width." },
 ];
 
 const ACCENT_PRESETS = [

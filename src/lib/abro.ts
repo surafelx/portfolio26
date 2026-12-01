@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { siteSchema, type Site } from "./schema";
+import { siteUrl } from "./site-url";
 import { readContent, readJsonFile, writeContent, writeRepoFile } from "./storage";
 
 /**
@@ -10,7 +11,7 @@ import { readContent, readJsonFile, writeContent, writeRepoFile } from "./storag
  * - project → content/site.json `projects` (placement "grid"). A draft is `visible: false`, so it also shows in /admin.
  * - post    → `posts` once published (newest first). Posts have no hidden flag, so drafts wait in content/abro.json.
  * - skill   → an item in the "Currently learning" skills group once published; drafts wait in content/abro.json.
- * - resume  → public/resume.pdf and public/resume.docx.
+ * - resume  → public/resume.pdf and public/resume.docx. The site's CV button (profile.cvUrl) points at /resume.pdf.
  * content/abro.json keeps every entry Abro sent, so GET /entries and later updates know what's what.
  */
 
@@ -98,7 +99,7 @@ function apply(site: Site, e: Entry, remove = false): Site {
   return next;
 }
 
-const siteBase = () => (process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || "").replace(/\/+$/, "");
+const siteBase = siteUrl;
 const whereShown = (e: Entry) => (e.visible ? `${siteBase()}/${e.kind === "project" ? `#project-${e.id}` : e.kind === "post" ? "#posts" : "#skills"}` : undefined);
 
 async function save(site: Site, store: Store, message: string) {

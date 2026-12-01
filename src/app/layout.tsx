@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Caveat, Geist, Geist_Mono } from "next/font/google";
 import { site, settingsCss } from "@/lib/content";
+import { siteUrl } from "@/lib/site-url";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import "./globals.css";
 import "./sketch.css";
@@ -11,6 +12,8 @@ const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: 
 const hand = Caveat({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-hand", display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl()),
+  twitter: { card: "summary_large_image" },
   title: site.profile.seoTitle || site.profile.shortName,
   description: site.profile.seoDescription,
   openGraph: {

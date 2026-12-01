@@ -157,6 +157,7 @@ export const siteSchema = z
       animations: z.boolean().default(true),
       showRail: z.boolean().default(true),
       showProgress: z.boolean().default(true),
+      showNow: z.boolean().default(true),
     }),
     headerStats: z.array(statSchema).max(5),
     now: z.array(roleSchema).max(5),
